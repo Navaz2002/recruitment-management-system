@@ -1,0 +1,328 @@
+{
+	"info": {
+		"_postman_id": "7b57e6dd-dc75-42c2-a8c6-0acd2dfeaee3",
+		"name": "Assignment",
+		"description": "## Assignment Collection\n\nThis collection provides APIs for a job application platform, covering user authentication, job management, applicant management, and resume uploads. Endpoints are grouped by functionality for easy navigation and testing.\n\n---\n\n### Endpoints Overview\n\n#### Users\n\n- **POST /users/signup**\n    \n    - Purpose: Register a new user account.\n        \n    - Required Body (JSON):\n        - `name` (string)\n            \n        - `email` (string)\n            \n        - `password` (string)\n            \n- **POST /users/upload**\n    \n    - Purpose: Upload a resume file for a user.\n        \n    - Required Form Data:\n        - `file` (file) — Resume file to upload.\n            \n        - `userId` (string or number) — ID of the user uploading the resume.\n            \n\n#### Authentication\n\n- **POST /auth/login**\n    \n    - Purpose: Authenticate a user and obtain an access token.\n        \n    - Required Body (JSON):\n        - `email` (string)\n            \n        - `password` (string)\n            \n- **POST /auth/refresh**\n    \n    - Purpose: Refresh the user's access token.\n        \n    - Required Header:\n        - `Authorization: Bearer`\n            \n\n#### Admins\n\n- **POST /admins/job**\n    \n    - Purpose: Create a new job posting (admin only).\n        \n    - Required Header:\n        - `Authorization: Bearer`\n            \n    - Required Body (JSON):\n        - `title` (string)\n            \n        - `description` (string)\n            \n        - `totalApplications` (number)\n            \n        - `companyName` (string)\n            \n- **GET /admins/jobs/{jobId}**\n    \n    - Purpose: Retrieve details of a specific job along with its applicants (admin only).\n        \n    - Required Header:\n        - `Authorization: Bearer`\n            \n    - Path Variable:\n        - `jobId` (number) — ID of the job to retrieve.\n            \n- **GET /admins/applicants/{applicantId}**\n    \n    - Purpose: Get details of a specific applicant (admin only).\n        \n    - Required Header:\n        - `Authorization: Bearer`\n            \n    - Path Variable:\n        - `applicantId` (number) — ID of the applicant.\n            \n\n#### Jobs\n\n- **GET /jobs**\n    \n    - Purpose: Retrieve a list of all available jobs.\n        \n    - No parameters required.\n        \n- **POST /jobs/apply?jobId={jobId}**\n    \n    - Purpose: Apply for a job by its ID.\n        \n    - Required Query Parameter:\n        - `jobId` (number) — ID of the job to apply for.\n            \n    - Required Header:\n        - `Authorization: Bearer`\n            \n    - Required Body (JSON):\n        - `applicantId` (number)\n            \n        - `resumeId` (number) (if applicable)\n            \n\n---\n\n### Usage Notes\n\n- Use Authentication endpoints to log in and manage tokens.\n    \n- Admin endpoints require an admin token in the Authorization header.\n    \n- User endpoints allow registration and resume uploads.\n    \n- Job endpoints let users browse and apply for jobs.\n    \n\n---\n\nThis collection is ideal for testing and developing features related to job postings, applications, and user management on the platform.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49146659",
+		"_collection_link": "https://mohammednavazahmed2002-8008525.postman.co/workspace/18dd5b43-3d0b-447c-83d4-a4622686d868/collection/49146659-7b57e6dd-dc75-42c2-a8c6-0acd2dfeaee3?action=share&source=collection_link&creator=49146659"
+	},
+	"item": [
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Signu Up",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\" : \"{{name}}\",\r\n    \"email\" : \"{{email}}\",\r\n    \"password\" : \"{{password}}\",\r\n    \"address\" : \"{{address}}\",\r\n    \"profileHeadline\" : \"{{profileHeadline}}\",\r\n    \"role\" : \"{{role}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/users/signup",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"users",
+								"signup"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Upload resume file",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/users/upload",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"users",
+								"upload"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "User login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"{{email}}\",\r\n    \"password\": \"{{password}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh access token",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/auth/refresh",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"refresh"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Admins",
+			"item": [
+				{
+					"name": "Post a job",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"Full Stack Java Developer\",\r\n    \"description\" : \"We are looking for a Full Stack Java Developer to design, develop, and maintain web applications. The ideal candidate should be proficient in Java, Spring Boot, front-end technologies, and have experience with RESTful APIs and database integration\",\r\n    \"companyName\" : \"Fintech\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/admins/job",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admins",
+								"job"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get a job with applicants",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/admins/jobs/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admins",
+								"jobs",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get an applicant details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/admins/applicants/2",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admins",
+								"applicants",
+								"2"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Jobs",
+			"item": [
+				{
+					"name": "Get all jobs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/jobs",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"jobs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Apply for a job by id",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/jobs/apply?jobId=3",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"jobs",
+								"apply"
+							],
+							"query": [
+								{
+									"key": "jobId",
+									"value": "3"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "name",
+			"value": "smith"
+		},
+		{
+			"key": "email",
+			"value": "smith@gmail.com"
+		},
+		{
+			"key": "password",
+			"value": "iamSmith@123"
+		},
+		{
+			"key": "address",
+			"value": "John Doe ,742 Maplewood Drive ,Apt. 5B Springfield, IL 62704, USA"
+		},
+		{
+			"key": "profileHeadline",
+			"value": "Technical Lead — Scalable systems & mentoring teams"
+		},
+		{
+			"key": "role",
+			"value": "APPLICANT"
+		},
+		{
+			"key": "accessToken",
+			"value": ""
+		}
+	]
+}

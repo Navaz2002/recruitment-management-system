@@ -1,0 +1,16 @@
+spring:
+   application:
+      name: test
+   datasource :
+     url: ${DB_URL}
+     userName: ${DB_USERNAME}
+     password: ${DB_PASSWORD}
+   jpa:
+     show-sql: true
+   jwt:
+     secret: ${JWT_SECRET}
+     accessTokenExpiration: 7200
+     refreshTokenExpiration: 604800
+   resume-parser:
+     key: ${API_LAYER_RESUME_PARSER_KEY}
+     url: ${API_LAYER_API_RESUME_PARSER_URL}
