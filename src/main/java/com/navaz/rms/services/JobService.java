@@ -59,6 +59,7 @@ public class JobService {
         }
 
         profile.getJobs().add(job);
+        job.setTotalApplications(job.getTotalApplications() + 1);
 
         return new SuccessResponse("Submitted successfully");
 
